@@ -96,7 +96,7 @@
   <project path="packages/apps/BtHelper" name="packages_apps_BtHelper" remote="synk" />
   <project path="packages/apps/ColumbusService" name="packages_apps_ColumbusService" remote="synk" />
   <project path="packages/apps/DocumentsUI" name="packages_apps_DocumentsUI" groups="pdk-cw-fs,pdk-fs" remote="synk" />
-  <project path="packages/apps/SynkLab" name="packages_apps_SynkLab" remote="synk" />
+  <project path="packages/apps/AeonLab" name="packages_apps_AeonLab" remote="synk" />
   <project path="packages/apps/FaceUnlock" name="packages_apps_FaceUnlock" remote="synk" />
   <project path="packages/apps/GameSpace" name="packages_apps_GameSpace" remote="synk" />
   <project path="packages/apps/Launcher3" name="packages_apps_Launcher3" groups="pdk-fs,sysui-studio,pdk-cw-tvc" remote="synk" />
