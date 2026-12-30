@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<manifest>
+  <remote name="lenovo" fetch="https://github.com/Lenovo-SM8850" />
+  <remote name="clo" fetch="https://git.codelinaro.org/clo/la" />
+  <!-- CLO lights: based on faa0148dc87e2b62d451a0f635e7c3201322ec06. -->
+  <project path="vendor/qcom/opensource/lights" name="platform/vendor/qcom-opensource/lights" remote="clo" revision="faa0148dc87e2b62d451a0f635e7c3201322ec06" upstream="core-technologies.lnx.16.0.r26-rel" dest-branch="core-technologies.lnx.16.0.r26-rel" clone-depth="1" />
+  <!-- Synkaeon-Devices/hardware_dolby cnb, based on a14c36705b38aeacb527e1b4d4c5dd72d6b15f91. -->
+  <project path="hardware/dolby" name="hardware_dolby" remote="lenovo" revision="cnb" />
+  <!-- Synkaeon sepolicy: AirDrop interface setup under netlink xperms, based on ed145cf436d07ea14b27b199b797d39e502fbbe8. -->
+  <remove-project name="device_synkaeon_sepolicy" path="device/lineage/sepolicy" />
+  <project path="device/lineage/sepolicy" name="device_synkaeon_sepolicy" remote="lenovo" revision="cnb" />
+  <!-- DeviceAsWebcam teardown fix: based on ffd3a481bed2bc266106aa5382d04786dabb4ac3. -->
+  <remove-project name="LineageOS/android_packages_services_DeviceAsWebcam" path="packages/services/DeviceAsWebcam" />
+  <project path="packages/services/DeviceAsWebcam" name="android_packages_services_DeviceAsWebcam" remote="lenovo" revision="cnb" />
+  <!-- Source kernel: follow the LineageOS ACK pin and use local Lenovo forks. -->
+  <!-- Synkaeon native graphics: optional Dolby Vision client rendering, based on 6bd0013dd36b32294d417d754787f0e6768a672e. -->
+  <remove-project name="frameworks_native" path="frameworks/native" />
+  <project path="frameworks/native" name="frameworks_native" remote="lenovo" revision="cnb" />
+  <!-- Extras: local client changes and translations, based on 9e8d2a1111893e6174c11bd383aab31a30d4bb24. -->
+  <remove-project name="vendor_extras" path="vendor/extras" />
+  <project path="vendor/extras" name="vendor_extras" remote="lenovo" revision="cnb" />
+  <!-- Synkaeon build: first API level clamp only when spoofing, based on 69611272f759406684a8c5198e1e4bd1049b7da4. -->
+  <remove-project name="build" path="build/make" />
+  <project path="build/make" name="build" groups="pdk,sysui-studio" remote="lenovo" revision="cnb">
+    <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
+    <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default" />
+    <linkfile src="core" dest="build/core" />
+    <linkfile src="envsetup.sh" dest="build/envsetup.sh" />
+    <linkfile src="target" dest="build/target" />
+    <linkfile src="tools" dest="build/tools" />
+  </project>
+  <!-- Synkaeon init: AVB version spoofing only on request, based on a1909110a51bf8488c7792825ac341143341658c. -->
+  <remove-project name="system_core" path="system/core" />
+  <project path="system/core" name="system_core" remote="lenovo" revision="cnb" />
+  <!-- keystore2: no empty certificates from the post-processor, based on fcb987d1ee49656be362514725adcb270bc1ed29. -->
+  <remove-project name="system_security" path="system/security" />
+  <project path="system/security" name="system_security" groups="pdk" remote="lenovo" revision="cnb" />
+  <!-- Device integration: SystemUI, Shell floating windows and desktop tile, WM, services and translations, based on cb7f88bf1e229406e2aacfe93cc5a61e3ec15ad4. -->
+  <remove-project name="frameworks_base" path="frameworks/base" />
+  <project path="frameworks/base" name="frameworks_base" remote="lenovo" revision="cnb" />
+  <!-- IntentResolver: several clone profiles, based on ed03ac7bb281ef01cc186dc57d0710ac7402de73. -->
+  <remove-project name="platform/packages/modules/IntentResolver" path="packages/modules/IntentResolver" />
+  <project path="packages/modules/IntentResolver" name="android_packages_modules_IntentResolver" groups="pdk,sysui-studio" remote="lenovo" revision="cnb" />
+  <!-- GameSpace: hard fork since 2026-12-18 (no replay; useful upstream changes are ported), based on 2cfc07885719d18bfeed9230ecd52f523ccfd0da. -->
+  <remove-project name="packages_apps_GameSpace" path="packages/apps/GameSpace" />
+  <project path="packages/apps/GameSpace" name="packages_apps_GameSpace" remote="lenovo" revision="cnb" />
+  <!-- AeonLab: spoof profiles, TrickyStore, contrast level and icon pack picker, based on 97f4bafd10483234937045622d9ea384847c84a2. -->
+  <remove-project name="packages_apps_AeonLab" path="packages/apps/AeonLab" />
+  <project path="packages/apps/AeonLab" name="packages_apps_AeonLab" remote="lenovo" revision="cnb" />
+  <!-- BtHelper: W-874 uwu-17.0 (Android 17 adaptation of TheParasiteProject main), based on 96188b3a34c275e4826a77395a2712377efa6f05. -->
+  <remove-project name="packages_apps_BtHelper" path="packages/apps/BtHelper" />
+  <project path="packages/apps/BtHelper" name="platform_packages_apps_BtHelper" remote="lenovo" revision="cnb" />
+  <!-- Smartspacer: SDK that the launcher builds against. -->
+  <project path="packages/apps/Smartspacer" name="DerpFest-AOSP/android_packages_apps_Smartspacer" remote="github" revision="a0f40228f9ea0526eb29f32184d0ae4e9cd5e524" upstream="17" dest-branch="17" clone-depth="1" />
+  <!-- LMOFreeform: sidebar tools opening apps in system floating windows, based on 06995ba08ea442adc180a8147021678fe6054716. -->
+  <remove-project name="packages_apps_LMOFreeform" path="packages/apps/LMOFreeform" />
+  <project path="packages/apps/LMOFreeform" name="packages_apps_LMOFreeform" remote="lenovo" revision="cnb" />
+  <!-- Settings: local fork opening carrier settings apps in the right pane and the pen refresh rate switch, based on 5153101fd555b1db840c2ea2b99f81c87ab56182. -->
+  <remove-project name="packages_apps_Settings" path="packages/apps/Settings" />
+  <project path="packages/apps/Settings" name="packages_apps_Settings" remote="lenovo" revision="cnb" />
+  <!-- ThemeStore: removal of built-in styles and translations, based on 0ae6fa0174ab03ce3187f041988cba0b726a599e. -->
+  <remove-project name="packages_apps_ThemeStore" path="packages/apps/ThemeStore" />
+  <project path="packages/apps/ThemeStore" name="packages_apps_ThemeStore" remote="lenovo" revision="cnb" />
+  <!-- SettingsGoogle: local fork with the settings pages regrouped, based on 5cdaa40ef93b86493ef2141501875500991907b9. -->
+  <remove-project name="vendor_packages_SettingsGoogle" path="vendor/unbundled_google/packages/SettingsGoogle" />
+  <project path="vendor/unbundled_google/packages/SettingsGoogle" name="vendor_packages_SettingsGoogle" remote="lenovo" revision="cnb" />
+  <!-- Telephony: keep the built-in data SIM disabled, based on dbb79e3b99d11c0014e4892d26a489c7b04e9b96. -->
+  <remove-project name="frameworks_opt_telephony" path="frameworks/opt/telephony" />
+  <project path="frameworks/opt/telephony" name="frameworks_opt_telephony" remote="lenovo" revision="cnb" groups="pdk,sysui-studio" />
+  <!-- Bluetooth: aptX Adaptive offload source codec, based on a453dcac8347d9316a3dd86029d7bc2b5b473ff9. -->
+  <remove-project name="packages_modules_Bluetooth" path="packages/modules/Bluetooth" />
+  <project path="packages/modules/Bluetooth" name="packages_modules_Bluetooth" remote="lenovo" revision="cnb" groups="pdk" />
+  <!-- ConfigInfrastructure: aconfigd storage file recovery, based on 3ea2b768defd7158aeb7dc7b8368c0c6e907c525. -->
+  <remove-project name="platform/packages/modules/ConfigInfrastructure" path="packages/modules/ConfigInfrastructure" />
+  <project path="packages/modules/ConfigInfrastructure" name="android_packages_modules_ConfigInfrastructure" remote="lenovo" revision="cnb" groups="pdk-cw-fs,pdk-fs" />
+  <!-- android_kernel_lenovo_sm8850: based on 557159b6a0d06f1c6f07ec4c1f22bc9309a113e4. -->
+  <project path="kernel/platform/kernel-6.18/vendor/lenovo/sm8850" name="android_kernel_lenovo_sm8850" remote="lenovo" revision="lineage-24.2_6.18" />
+  <!-- android_kernel_lenovo_sm8850-modules: based on f2ecb6a09ea56bd8ec9a0bfd2e97f45e200ab322. -->
+  <project path="kernel/platform/kernel-6.18/vendor/lenovo/sm8850-modules" name="android_kernel_lenovo_sm8850-modules" remote="lenovo" revision="lineage-24.2_6.18" />
+  <!-- android_kernel_lenovo_sm8850-devicetrees: based on 297ae988607cbecb27d263f3c51c1ae7ea652a7b. -->
+  <project path="kernel/platform/kernel-6.18/vendor/lenovo/sm8850-devicetrees" name="android_kernel_lenovo_sm8850-devicetrees" remote="lenovo" revision="lineage-24.2" />
+  <!-- Media: Lenovo video FRC gating, effect suspend matching and the vendor IGBA allocator, based on ee339f3e1c465ada366707d6c26b69a34f819ea1. -->
+  <remove-project name="frameworks_av" path="frameworks/av" />
+  <project path="frameworks/av" name="frameworks_av" remote="lenovo" revision="cnb" />
+  <!-- System media: SSC audio format, based on 439304b2c059d345679cacf5d66b00fb4e8fa5ce. -->
+  <remove-project name="system_media" path="system/media" />
+  <project path="system/media" name="system_media" groups="pdk" remote="lenovo" revision="cnb" />
+  <!-- Updater: Lenovo SM8850 OTA repository and translations, based on 6bbc8723a88a05e7e0eae1dab9024c314127953c. -->
+  <remove-project name="packages_apps_Updater" path="packages/apps/Updater" />
+  <project path="packages/apps/Updater" name="packages_apps_Updater" remote="lenovo" revision="cnb" />
+  <!-- Wuji and default baldur SDM ABI profiles, HDR composition controls, mode PA restore and external display mode switches, based on 4dca49dfc37752af28921c998eefeccff91617df (LineageOS / CLO 171). -->
+  <remove-project name="LineageOS/android_vendor_qcom_opensource_display-core" path="hardware/qcom-caf/sm8850/display/core" />
+  <project path="hardware/qcom-caf/sm8850/display/core" name="android_vendor_qcom_opensource_display-core" remote="lenovo" revision="6edb750c8f6f1b9b4f0b6b9ded99880877e60d2f" upstream="lineage-24.0-caf-sm8850" dest-branch="lineage-24.0-caf-sm8850" />
+  <!-- Display HAL: C++ includes that QPR2 needs, based on 511d5ca4731479f58c398150ff7f4a59615759f8. -->
+  <remove-project name="LineageOS/android_hardware_qcom_display" path="hardware/qcom-caf/sm8850/display/hal" />
+  <project path="hardware/qcom-caf/sm8850/display/hal" name="android_hardware_qcom_display" groups="qcom" remote="lenovo" revision="lineage-24.0-caf-sm8850" />
+  <!-- PAL: libsession_ar and SpeakerProtection layouts of the prebuilt PAL, based on b068316f0c4ff45a0dfdd7757fd097fec127057d. -->
+  <remove-project name="LineageOS/android_vendor_qcom_opensource_arpal-lx" path="hardware/qcom-caf/sm8850/audio/pal" />
+  <project path="hardware/qcom-caf/sm8850/audio/pal" name="android_vendor_qcom_opensource_arpal-lx" groups="qcom,kaanapali-audio" remote="lenovo" revision="lineage-24.0-caf-sm8850" />
+  <!-- Audio HAL: C++ includes that QPR2 needs, based on e54a0311574861453fc4efa009142343536c617e. -->
+  <remove-project name="LineageOS/android_hardware_qcom_audio-ar" path="hardware/qcom-caf/sm8850/audio/primary-hal" />
+  <project path="hardware/qcom-caf/sm8850/audio/primary-hal" name="android_hardware_qcom_audio-ar" groups="qcom,kaanapali-audio" remote="lenovo" revision="lineage-24.0-caf-sm8850" />
+  <!-- LiveDisplay: wait for SDM at boot and release global PA on reset, based on 85122f533bf3e57fc17155559ce3919c0799fc35. -->
+  <remove-project name="hardware_lineage_interfaces" path="hardware/lineage/interfaces" />
+  <project path="hardware/lineage/interfaces" name="android_hardware_lineage_interfaces" remote="lenovo" revision="cnb" />
+  <!-- Open alert history from the legacy component, based on 5601e9e1b863c8cc95d525eba361a03163981904. -->
+  <remove-project name="LineageOS/android_packages_apps_CellBroadcastReceiver" path="packages/apps/CellBroadcastReceiver" />
+  <project path="packages/apps/CellBroadcastReceiver" name="android_packages_apps_CellBroadcastReceiver" groups="pdk-cw-fs,pdk-fs" remote="lenovo" revision="cnb" />
+  <!-- LineageParts: match battery light switch defaults to the backend, based on 9ec8f82201df2b9172e2399b4a44407290fdbe50. -->
+  <remove-project name="packages_apps_LineageParts" path="packages/apps/LineageParts" />
+  <project path="packages/apps/LineageParts" name="packages_apps_LineageParts" remote="lenovo" revision="cnb" />
+  <!-- Synkaeon vendor: Notes quick settings tile on cp4a, no virtual display floating window app, based on 71f20b5fa3729680eeb816d2d7f7ef40e9fd4971. -->
+  <remove-project name="vendor_synkaeon" path="vendor/lineage" />
+  <project path="vendor/lineage" name="vendor_synkaeon" remote="lenovo" revision="cnb" />
+  <!-- Private Lenovo device and vendor closure. -->
+  <project path="device/lenovo/sm8850-common" name="android_device_lenovo_sm8850-common" remote="lenovo" revision="cnb" />
+  <project path="device/lenovo/baldur" name="android_device_lenovo_baldur" remote="lenovo" revision="cnb" />
+  <project path="device/lenovo/wuji" name="android_device_lenovo_wuji" remote="lenovo" revision="cnb" />
+  <project path="device/lenovo/zuicamera" name="android_device_lenovo_zuicamera" remote="lenovo" revision="cnb" />
+  <project path="hardware/lenovo" name="android_hardware_lenovo" remote="lenovo" revision="cnb" />
+  <project path="vendor/lenovo/sm8850-common" name="proprietary_vendor_lenovo_sm8850-common" remote="lenovo" revision="cnb" />
+  <project path="vendor/lenovo/baldur" name="proprietary_vendor_lenovo_baldur" remote="lenovo" revision="cnb" />
+  <project path="vendor/lenovo/wuji" name="proprietary_vendor_lenovo_wuji" remote="lenovo" revision="cnb" />
+  <project path="vendor/lenovo/zuicamera" name="proprietary_vendor_lenovo_zuicamera" remote="lenovo" revision="cnb" />
+  <project path="vendor/qcom/mcfg" name="proprietary_vendor_qcom_mcfg" remote="lenovo" revision="cnb" />
+  <!-- Pixel-style setup rotation defaults are overridable: based on 75f5a7bd0f4bee4219f5cfc9741a4c24f1e1f6cb. -->
+  <remove-project name="vendor_pixel-style" path="vendor/pixel-style" />
+  <project path="vendor/pixel-style" name="vendor_pixel-style" remote="lenovo" revision="cnb" />
+  <!-- lineage-sdk: charging limit validator accepts the health controller range, based on 742ecfae1af9e190da585c7c5a255641fbc3d353. -->
+  <remove-project name="lineage-sdk" path="lineage-sdk" />
+  <project path="lineage-sdk" name="lineage-sdk" remote="lenovo" revision="cnb" />
+  <!-- FaceUnlock: attention controls disabled for the unsupported backend, based on 1bc2305a48cf7106e9458fe2e977043f490b1d5c. -->
+  <remove-project name="packages_apps_FaceUnlock" path="packages/apps/FaceUnlock" />
+  <project path="packages/apps/FaceUnlock" name="packages_apps_FaceUnlock" remote="lenovo" revision="cnb" />
+  <!-- Launcher3: DerpFest launcher that replaces the prebuilt Pixel Launcher, based on 2dd766d402781d3f0746fed173633e9b7b0a4b2a. -->
+  <remove-project name="packages_apps_Launcher3" path="packages/apps/Launcher3" />
+  <project path="packages/apps/Launcher3" name="packages_apps_Breidablik" groups="pdk-fs,sysui-studio,pdk-cw-tvc" remote="lenovo" revision="cnb" />
+  <!-- Icon library: icon pack support for the launcher, based on 8f9ab8409c36e310915ffee73a9d6d6bcd2375cd. -->
+  <remove-project name="frameworks_libs_systemui" path="frameworks/libs/systemui" />
+  <project path="frameworks/libs/systemui" name="frameworks_libs_systemui" groups="pdk-cw-fs,pdk-fs,sysui-studio" remote="lenovo" revision="cnb" />
+  <!-- Versioned per-game graphics drivers. -->
+  <project path="vendor/qcom/gpudrivers" name="proprietary_vendor_qcom_gpudrivers" remote="lenovo" revision="cnb" />
+  <!-- Independently deployed translation files remain outside repo management. -->
+  <remove-project name="android_vendor_translations" optional="true" />
+  <!-- Sandbox: signature permission for its service calls, based on ef084af71138d9396a035cd4fc27c722437e6d73. -->
+  <remove-project name="packages_apps_Sandbox" path="packages/apps/Sandbox" />
+  <project path="packages/apps/Sandbox" name="packages_apps_Sandbox" remote="lenovo" revision="cnb" />
+  <!-- Game Tuning app. -->
+  <project path="packages/apps/GameTuning" name="packages_apps_GameTuning" remote="lenovo" revision="cnb" />
+  <!-- 6.18 ACK: kernel_common fork on the December GKI release branch (6.18.39, KMI 6). Based on b04d5ab7700ca7877bd6026e01a52a13f41b080f. -->
+  <remove-project name="kernel/common" path="kernel/platform/kernel-6.18/common" />
+  <project path="kernel/platform/kernel-6.18/common" name="kernel_common" groups="kernel-platform,kernel-platform-618" remote="lenovo" revision="lineage-24.2_6.18" />
+  <project path="vendor/translations" name="android_vendor_translations" remote="lenovo" revision="cnb" />
+</manifest>
